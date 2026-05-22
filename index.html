@@ -26,6 +26,46 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;}
 
+/* PIN GATE */
+#pin-gate{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+}
+#pin-gate.hidden{display:none;}
+.pin-box{
+  text-align:center;padding:48px 40px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;width:340px;
+}
+.pin-logo{
+  font-size:22px;font-weight:900;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,#5b5ef8,#22d3ee);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+.pin-title{font-size:17px;font-weight:700;margin-bottom:4px;}
+.pin-sub{font-size:12px;color:var(--muted);margin-bottom:28px;}
+.pin-dots{display:flex;justify-content:center;gap:10px;margin-bottom:20px;}
+.pin-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--surface3);border:2px solid var(--border);
+  transition:all .15s;
+}
+.pin-dot.filled{background:var(--primary);border-color:var(--primary);}
+.pin-dot.error{background:var(--rose);border-color:var(--rose);}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.pin-btn{
+  padding:16px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);
+  font-size:18px;font-weight:700;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:all .15s;
+}
+.pin-btn:hover{background:var(--surface3);border-color:rgba(91,94,248,.4);}
+.pin-btn:active{transform:scale(.95);}
+.pin-btn.wide{grid-column:span 2;}
+.pin-err{font-size:12px;color:var(--rose);height:16px;margin-top:2px;}
+
 /* NAV */
 .topnav{
   position:sticky;top:0;z-index:100;
@@ -296,6 +336,38 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 </style>
 </head>
 <body>
+
+<!-- PIN GATE -->
+<div id="pin-gate">
+  <div class="pin-box">
+    <div class="pin-logo">⚡ Navigi</div>
+    <div class="pin-title">Internal Access Only</div>
+    <div class="pin-sub">Enter your PIN to continue</div>
+    <div class="pin-dots" id="pin-dots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-btn" onclick="pinKey('1')">1</button>
+      <button class="pin-btn" onclick="pinKey('2')">2</button>
+      <button class="pin-btn" onclick="pinKey('3')">3</button>
+      <button class="pin-btn" onclick="pinKey('4')">4</button>
+      <button class="pin-btn" onclick="pinKey('5')">5</button>
+      <button class="pin-btn" onclick="pinKey('6')">6</button>
+      <button class="pin-btn" onclick="pinKey('7')">7</button>
+      <button class="pin-btn" onclick="pinKey('8')">8</button>
+      <button class="pin-btn" onclick="pinKey('9')">9</button>
+      <button class="pin-btn" onclick="pinDel()">⌫</button>
+      <button class="pin-btn" onclick="pinKey('0')">0</button>
+      <button class="pin-btn" onclick="pinSubmit()">↵</button>
+    </div>
+    <div class="pin-err" id="pin-err"></div>
+  </div>
+</div>
 
 <!-- TOP NAV -->
 <nav class="topnav">
@@ -1007,12 +1079,60 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 </div>
 
 <script>
+// Tab switching
 function show(name, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('s-' + name).classList.add('active');
   btn.classList.add('active');
   window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// PIN gate
+const CORRECT = '123321';
+let entered = '';
+
+function updateDots() {
+  document.querySelectorAll('.pin-dot').forEach((d, i) => {
+    d.classList.toggle('filled', i < entered.length);
+    d.classList.remove('error');
+  });
+}
+
+function pinKey(k) {
+  if (entered.length >= 6) return;
+  entered += k;
+  updateDots();
+  if (entered.length === 6) setTimeout(pinSubmit, 120);
+}
+
+function pinDel() {
+  entered = entered.slice(0, -1);
+  updateDots();
+  document.getElementById('pin-err').textContent = '';
+}
+
+function pinSubmit() {
+  if (entered === CORRECT) {
+    sessionStorage.setItem('navigi_access', '1');
+    document.getElementById('pin-gate').classList.add('hidden');
+  } else {
+    document.querySelectorAll('.pin-dot').forEach(d => d.classList.add('error'));
+    document.getElementById('pin-err').textContent = 'Incorrect PIN. Try again.';
+    setTimeout(() => { entered = ''; updateDots(); }, 600);
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('pin-gate').classList.contains('hidden')) return;
+  if (e.key >= '0' && e.key <= '9') pinKey(e.key);
+  else if (e.key === 'Backspace') pinDel();
+  else if (e.key === 'Enter') pinSubmit();
+});
+
+// Auto-unlock if already authenticated this session
+if (sessionStorage.getItem('navigi_access') === '1') {
+  document.getElementById('pin-gate').classList.add('hidden');
 }
 </script>
 </body>
