@@ -46,25 +46,23 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 }
 .pin-title{font-size:17px;font-weight:700;margin-bottom:4px;}
 .pin-sub{font-size:12px;color:var(--muted);margin-bottom:28px;}
-.pin-dots{display:flex;justify-content:center;gap:10px;margin-bottom:20px;}
-.pin-dot{
-  width:14px;height:14px;border-radius:50%;
-  background:var(--surface3);border:2px solid var(--border);
-  transition:all .15s;
+.pin-input{
+  width:100%;padding:13px 16px;border-radius:12px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);font-size:16px;font-family:'Inter',sans-serif;
+  outline:none;text-align:center;letter-spacing:4px;
+  transition:border-color .2s;margin-bottom:12px;
 }
-.pin-dot.filled{background:var(--primary);border-color:var(--primary);}
-.pin-dot.error{background:var(--rose);border-color:var(--rose);}
-.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
-.pin-btn{
-  padding:16px;border-radius:12px;border:1px solid var(--border);
-  background:var(--surface2);color:var(--text);
-  font-size:18px;font-weight:700;cursor:pointer;
-  font-family:'Inter',sans-serif;transition:all .15s;
+.pin-input:focus{border-color:var(--primary);}
+.pin-input.error{border-color:var(--rose);}
+.pin-submit{
+  width:100%;padding:13px;border-radius:12px;border:none;
+  background:var(--primary);color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:opacity .2s;
 }
-.pin-btn:hover{background:var(--surface3);border-color:rgba(91,94,248,.4);}
-.pin-btn:active{transform:scale(.95);}
-.pin-btn.wide{grid-column:span 2;}
-.pin-err{font-size:12px;color:var(--rose);height:16px;margin-top:2px;}
+.pin-submit:hover{opacity:.85;}
+.pin-err{font-size:12px;color:var(--rose);height:16px;margin-top:8px;}
 
 /* NAV */
 .topnav{
@@ -343,28 +341,8 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
     <div class="pin-logo">⚡ Navigi</div>
     <div class="pin-title">Internal Access Only</div>
     <div class="pin-sub">Enter your PIN to continue</div>
-    <div class="pin-dots" id="pin-dots">
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-    </div>
-    <div class="pin-pad">
-      <button class="pin-btn" onclick="pinKey('1')">1</button>
-      <button class="pin-btn" onclick="pinKey('2')">2</button>
-      <button class="pin-btn" onclick="pinKey('3')">3</button>
-      <button class="pin-btn" onclick="pinKey('4')">4</button>
-      <button class="pin-btn" onclick="pinKey('5')">5</button>
-      <button class="pin-btn" onclick="pinKey('6')">6</button>
-      <button class="pin-btn" onclick="pinKey('7')">7</button>
-      <button class="pin-btn" onclick="pinKey('8')">8</button>
-      <button class="pin-btn" onclick="pinKey('9')">9</button>
-      <button class="pin-btn" onclick="pinDel()">⌫</button>
-      <button class="pin-btn" onclick="pinKey('0')">0</button>
-      <button class="pin-btn" onclick="pinSubmit()">↵</button>
-    </div>
+    <input class="pin-input" id="pin-input" type="password" placeholder="Enter PIN" autocomplete="off" onkeydown="if(event.key==='Enter')pinSubmit()">
+    <button class="pin-submit" onclick="pinSubmit()">Unlock</button>
     <div class="pin-err" id="pin-err"></div>
   </div>
 </div>
@@ -1090,45 +1068,18 @@ function show(name, btn) {
 
 // PIN gate
 const CORRECT = '123321';
-let entered = '';
-
-function updateDots() {
-  document.querySelectorAll('.pin-dot').forEach((d, i) => {
-    d.classList.toggle('filled', i < entered.length);
-    d.classList.remove('error');
-  });
-}
-
-function pinKey(k) {
-  if (entered.length >= 6) return;
-  entered += k;
-  updateDots();
-  if (entered.length === 6) setTimeout(pinSubmit, 120);
-}
-
-function pinDel() {
-  entered = entered.slice(0, -1);
-  updateDots();
-  document.getElementById('pin-err').textContent = '';
-}
 
 function pinSubmit() {
-  if (entered === CORRECT) {
+  const input = document.getElementById('pin-input');
+  if (input.value === CORRECT) {
     sessionStorage.setItem('navigi_access', '1');
     document.getElementById('pin-gate').classList.add('hidden');
   } else {
-    document.querySelectorAll('.pin-dot').forEach(d => d.classList.add('error'));
+    input.classList.add('error');
     document.getElementById('pin-err').textContent = 'Incorrect PIN. Try again.';
-    setTimeout(() => { entered = ''; updateDots(); }, 600);
+    setTimeout(() => { input.value = ''; input.classList.remove('error'); input.focus(); }, 600);
   }
 }
-
-document.addEventListener('keydown', e => {
-  if (document.getElementById('pin-gate').classList.contains('hidden')) return;
-  if (e.key >= '0' && e.key <= '9') pinKey(e.key);
-  else if (e.key === 'Backspace') pinDel();
-  else if (e.key === 'Enter') pinSubmit();
-});
 
 // Auto-unlock if already authenticated this session
 if (sessionStorage.getItem('navigi_access') === '1') {
