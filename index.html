@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navigi Agency — Strategic Plans</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07070f;
+  --surface: #0f0f1a;
+  --surface2: #161625;
+  --surface3: #1e1e30;
+  --border: rgba(255,255,255,0.07);
+  --primary: #5b5ef8;
+  --primary-glow: rgba(91,94,248,0.15);
+  --cyan: #22d3ee;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --purple: #a855f7;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --muted2: #475569;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;}
+
+/* NAV */
+.topnav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,7,15,0.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 32px;display:flex;align-items:center;gap:32px;height:64px;
+}
+.logo{
+  font-size:18px;font-weight:900;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,#5b5ef8,#22d3ee);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  white-space:nowrap;
+}
+.nav-tabs{display:flex;gap:4px;}
+.nav-tab{
+  padding:7px 18px;border-radius:8px;border:none;
+  background:transparent;color:var(--muted);
+  font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .2s;font-family:'Inter',sans-serif;white-space:nowrap;
+}
+.nav-tab:hover{color:var(--text);background:var(--surface2);}
+.nav-tab.active{background:var(--primary);color:#fff;}
+.nav-version{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;}
+
+/* SECTIONS */
+.section{display:none;padding:40px 32px 80px;max-width:1200px;margin:0 auto;}
+.section.active{display:block;}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:36px;}
+.page-tag{
+  display:inline-block;padding:3px 10px;border-radius:6px;
+  font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;
+}
+.page-header h1{font-size:34px;font-weight:900;letter-spacing:-1px;margin-bottom:8px;}
+.page-header p{color:var(--muted);font-size:14px;line-height:1.6;max-width:600px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.span2{grid-column:span 2;}
+
+/* SECTION DIVIDER */
+.sec-title{
+  font-size:18px;font-weight:700;letter-spacing:-0.3px;
+  margin:36px 0 14px;display:flex;align-items:center;gap:10px;
+}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+.card-sm{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;}
+
+/* STAT CARDS */
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 22px;}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.stat-val{font-size:30px;font-weight:900;letter-spacing:-1.5px;line-height:1;}
+.stat-sub{font-size:11px;color:var(--muted2);margin-top:5px;}
+
+/* FOUNDER CARDS */
+.f-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:22px;position:relative;overflow:hidden;
+}
+.f-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.f1::before{background:linear-gradient(90deg,#5b5ef8,#818cf8);}
+.f2::before{background:linear-gradient(90deg,#22d3ee,#0ea5e9);}
+.f3::before{background:linear-gradient(90deg,#a855f7,#ec4899);}
+.f-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px;}
+.f-name{font-size:16px;font-weight:800;margin-bottom:3px;letter-spacing:-.3px;}
+.f-role{font-size:12px;color:var(--muted);margin-bottom:14px;}
+
+/* LIST */
+.ilist{list-style:none;}
+.ilist li{
+  padding:6px 0;font-size:12px;color:var(--text);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.ilist li:last-child{border-bottom:none;}
+.ilist li::before{content:'→';color:var(--muted2);font-size:10px;flex-shrink:0;}
+
+/* SKILL TAGS */
+.skills{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;}
+.skill{
+  padding:2px 9px;border-radius:20px;font-size:10px;font-weight:500;
+  background:var(--surface2);color:var(--muted);border:1px solid var(--border);
+}
+
+/* PIPELINE */
+.pipeline{display:flex;align-items:flex-start;gap:0;margin-top:4px;}
+.pipe-step{flex:1;text-align:center;position:relative;}
+.pipe-step:not(:last-child)::after{
+  content:'';position:absolute;top:18px;left:50%;right:-1px;
+  height:2px;background:var(--border);z-index:0;
+}
+.pipe-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--surface2);border:2px solid var(--primary);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;margin:0 auto 8px;
+  position:relative;z-index:1;color:var(--primary);
+}
+.pipe-label{font-size:11px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.pipe-desc{font-size:10px;color:var(--muted);line-height:1.4;padding:0 4px;}
+
+/* PHASES */
+.phase{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:14px;border-radius:12px;
+  background:var(--surface2);border:1px solid var(--border);
+  margin-bottom:10px;
+}
+.phase-num{
+  width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;flex-shrink:0;
+}
+.phase h4{font-size:13px;font-weight:700;margin-bottom:3px;}
+.phase p{font-size:12px;color:var(--muted);line-height:1.5;}
+.phase-meta{font-size:11px;color:var(--muted2);margin-top:3px;}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{
+  text-align:left;padding:9px 12px;
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--muted);border-bottom:1px solid var(--border);
+}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,0.015);}
+
+/* PILLS */
+.pill{
+  display:inline-flex;align-items:center;padding:2px 8px;
+  border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap;
+}
+.p-blue{background:rgba(91,94,248,.15);color:#818cf8;}
+.p-cyan{background:rgba(34,211,238,.15);color:var(--cyan);}
+.p-green{background:rgba(16,185,129,.15);color:var(--green);}
+.p-amber{background:rgba(245,158,11,.15);color:var(--amber);}
+.p-purple{background:rgba(168,85,247,.15);color:var(--purple);}
+.p-rose{background:rgba(244,63,94,.15);color:var(--rose);}
+.p-muted{background:var(--surface2);color:var(--muted);}
+
+/* HIGHLIGHT BOXES */
+.hl{padding:14px 16px;border-radius:12px;border-left:3px solid;margin-bottom:14px;font-size:12px;line-height:1.6;}
+.hl.blue{background:rgba(91,94,248,.07);border-color:var(--primary);}
+.hl.cyan{background:rgba(34,211,238,.07);border-color:var(--cyan);}
+.hl.green{background:rgba(16,185,129,.07);border-color:var(--green);}
+.hl.amber{background:rgba(245,158,11,.07);border-color:var(--amber);}
+
+/* WATERFALL */
+.wf-row{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;border-left:2px solid var(--border);
+  margin-left:18px;position:relative;
+}
+.wf-row::before{
+  content:'';position:absolute;left:-6px;top:50%;transform:translateY(-50%);
+  width:10px;height:10px;border-radius:50%;
+  background:var(--surface3);border:2px solid var(--primary);
+}
+.wf-row.result{
+  background:rgba(16,185,129,.06);border-left-color:var(--green);
+  border-radius:0 12px 12px 0;
+}
+.wf-row.result::before{background:var(--green);border-color:var(--green);}
+.wf-label{font-size:13px;font-weight:600;flex:1;}
+.wf-pct{font-size:12px;font-weight:800;padding:2px 9px;border-radius:20px;}
+
+/* DIST BAR */
+.dist-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:12px 0 8px;}
+.dist-seg{height:100%;}
+.dist-legend{display:flex;gap:14px;flex-wrap:wrap;}
+.dist-leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+.dist-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+
+/* SCORE CATS */
+.score-cat{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:10px;
+  background:var(--surface2);margin-bottom:8px;
+}
+.sc-icon{
+  width:34px;height:34px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
+}
+.sc-name{font-size:12px;font-weight:700;margin-bottom:2px;}
+.sc-desc{font-size:11px;color:var(--muted);}
+.sc-weight{font-size:18px;font-weight:900;color:var(--primary);}
+
+/* PROGRESS */
+.prog-wrap{margin-bottom:14px;}
+.prog-row{display:flex;justify-content:space-between;margin-bottom:5px;}
+.prog-name{font-size:12px;font-weight:600;}
+.prog-val{font-size:12px;font-weight:700;}
+.prog-bar{height:6px;border-radius:3px;background:var(--surface3);overflow:hidden;}
+.prog-fill{height:100%;border-radius:3px;}
+
+/* FUNNEL STEPS */
+.f-steps{display:flex;flex-direction:column;gap:7px;}
+.f-step{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:9px;
+  border:1px solid var(--border);background:var(--surface2);
+}
+.f-step-num{
+  width:24px;height:24px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;flex-shrink:0;
+}
+.f-step-text{font-size:12px;font-weight:500;flex:1;}
+.f-step-meta{font-size:10px;color:var(--muted);}
+
+/* HECT */
+.hect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.hect-item{text-align:center;padding:14px 8px;border-radius:12px;background:var(--surface2);}
+.hect-letter{font-size:26px;font-weight:900;line-height:1;}
+.hect-word{font-size:12px;font-weight:700;margin:5px 0 3px;}
+.hect-time{font-size:10px;color:var(--muted);}
+
+/* HOOK EXAMPLES */
+.hook-ex{padding:8px 12px;background:var(--surface2);border-radius:8px;font-size:13px;direction:rtl;text-align:right;margin-bottom:6px;line-height:1.5;}
+
+/* BUCKETS */
+.bucket{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px;text-align:center;
+}
+.bucket-icon{font-size:24px;margin-bottom:8px;}
+.bucket-pct{font-size:36px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-bottom:4px;}
+.bucket-name{font-size:13px;font-weight:700;margin-bottom:5px;}
+.bucket-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* CALC BOX */
+.calc{
+  background:var(--surface2);border-radius:12px;padding:18px;
+  font-family:'Courier New',monospace;font-size:12px;line-height:1.9;
+}
+.cl{color:var(--muted);}
+.cv{color:var(--cyan);font-weight:600;}
+.cr{color:var(--green);font-weight:800;}
+.cdiv{border-top:1px solid var(--border);margin:6px 0;}
+
+/* ARABIC TEXT */
+.ar{direction:rtl;text-align:right;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .g3{grid-template-columns:1fr 1fr;}
+  .g4{grid-template-columns:1fr 1fr;}
+  .span2{grid-column:span 1;}
+  .pipeline{flex-direction:column;gap:14px;}
+  .pipe-step::after{display:none;}
+  .hect-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:640px){
+  .g2,.g3{grid-template-columns:1fr;}
+  .topnav{padding:0 16px;gap:12px;}
+  .nav-tab{padding:6px 10px;font-size:12px;}
+  .section{padding:24px 14px 60px;}
+  .page-header h1{font-size:26px;}
+  .nav-version{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="logo">⚡ Navigi</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show('business',this)">🏢 Business</button>
+    <button class="nav-tab" onclick="show('content',this)">📱 Content</button>
+    <button class="nav-tab" onclick="show('financial',this)">💰 Finance</button>
+  </div>
+  <span class="nav-version">Navigi Agency · v1.0 · May 2026</span>
+</nav>
+
+<!-- ═══════════════════════ BUSINESS PLAN ═══════════════════════ -->
+<div class="section active" id="s-business">
+  <div class="page-header">
+    <div class="page-tag p-blue">Internal Document</div>
+    <h1>Business Plan</h1>
+    <p>Agency structure, hiring system, scaling roadmap, and operations for Navigi Agency.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="g4">
+    <div class="stat"><div class="stat-label">Co-Founders</div><div class="stat-val" style="color:var(--primary)">3</div><div class="stat-sub">Equal equity partners</div></div>
+    <div class="stat"><div class="stat-label">Departments</div><div class="stat-val" style="color:var(--cyan)">3</div><div class="stat-sub">Each founder-led</div></div>
+    <div class="stat"><div class="stat-label">Services</div><div class="stat-val" style="color:var(--green)">14+</div><div class="stat-sub">Across all departments</div></div>
+    <div class="stat"><div class="stat-label">Revenue Goal</div><div class="stat-val" style="color:var(--amber)">×10</div><div class="stat-sub">In 3 years</div></div>
+  </div>
+
+  <!-- FOUNDERS -->
+  <div class="sec-title">Founding Team & Departments</div>
+  <div class="g3">
+    <div class="f-card f1">
+      <div class="f-title">Co-Founder 1 — Co-Lead</div>
+      <div class="f-name">SaaS, Dev, Automation & Ads</div>
+      <div class="f-role">Full Stack · Security · Automation · FB/TT Ads</div>
+      <ul class="ilist">
+        <li>SaaS & platform development</li>
+        <li>Automation systems & internal tools</li>
+        <li>Facebook & TikTok Ads management</li>
+        <li>Security architecture & consulting</li>
+        <li>Agency co-direction & revenue strategy</li>
+      </ul>
+      <div class="skills">
+        <span class="skill">Full Stack Dev</span><span class="skill">Security</span>
+        <span class="skill">Automation</span><span class="skill">FB/TT Ads</span><span class="skill">SaaS</span>
+      </div>
+    </div>
+    <div class="f-card f2">
+      <div class="f-title">Co-Founder 2 — Co-Lead</div>
+      <div class="f-name">CTO — SaaS & Development</div>
+      <div class="f-role">SaaS · E-learning · Systems · Architecture</div>
+      <ul class="ilist">
+        <li>SaaS & platform architecture</li>
+        <li>Developer team management</li>
+        <li>E-learning platform builds</li>
+        <li>Code quality & deployment pipelines</li>
+        <li>Agency co-direction & tech strategy</li>
+      </ul>
+      <div class="skills">
+        <span class="skill">Full Stack Dev</span><span class="skill">SaaS</span>
+        <span class="skill">E-learning</span><span class="skill">UI/UX</span>
+      </div>
+    </div>
+    <div class="f-card f3">
+      <div class="f-title">Co-Founder 3</div>
+      <div class="f-name">CCO — Creative & Media</div>
+      <div class="f-role">Video · Motion Design · Ad Creatives</div>
+      <ul class="ilist">
+        <li>Video editing & motion design</li>
+        <li>Ad creative production</li>
+        <li>Social media visual strategy</li>
+        <li>Creative team management</li>
+      </ul>
+      <div class="skills">
+        <span class="skill">Video Editing</span><span class="skill">Motion Design</span>
+        <span class="skill">Ad Creatives</span><span class="skill">Branding</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="sec-title">Services by Department</div>
+  <div class="g3">
+    <div class="card-sm">
+      <div style="font-size:20px;margin-bottom:8px">🛒</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px">E-commerce & Growth</div>
+      <ul class="ilist">
+        <li>E-commerce website builds</li>
+        <li>Facebook & TikTok Ads</li>
+        <li>Monthly accompagnement</li>
+        <li>E-commerce strategy & scaling</li>
+        <li>Consulting sessions</li>
+      </ul>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:20px;margin-bottom:8px">💻</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px">SaaS & Development</div>
+      <ul class="ilist">
+        <li>SaaS platform development</li>
+        <li>E-learning platforms</li>
+        <li>Mobile & web applications</li>
+        <li>Internal tools & automation</li>
+        <li>API integrations</li>
+      </ul>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:20px;margin-bottom:8px">🎬</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px">Creative & Media</div>
+      <ul class="ilist">
+        <li>Video editing & reels</li>
+        <li>Motion design & animation</li>
+        <li>Ad creative production</li>
+        <li>Social media visuals</li>
+        <li>Formations & courses</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HIRING PIPELINE -->
+  <div class="sec-title">Hiring Pipeline</div>
+  <div class="card">
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="pipe-num">1</div>
+        <div class="pipe-label">Sourcing</div>
+        <div class="pipe-desc">Universities, social media, referrals, community</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-num">2</div>
+        <div class="pipe-label">Screening</div>
+        <div class="pipe-desc">CV review, 15-min call, domain test</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-num">3</div>
+        <div class="pipe-label">Trial</div>
+        <div class="pipe-desc">30–60 day paid internship + full training academy</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-num">4</div>
+        <div class="pipe-label">Probation</div>
+        <div class="pipe-desc">Supervised client tasks, bi-weekly reviews</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-num">5</div>
+        <div class="pipe-label">Full Member</div>
+        <div class="pipe-desc">Department role with clear growth path</div>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <div class="hl blue">🔒 <strong>Rule:</strong> No new hire touches client work before completing the full internal training academy. Shadow first → internal projects → supervised client tasks → solo with oversight.</div>
+    </div>
+  </div>
+
+  <!-- TRAINING ACADEMY PHASES -->
+  <div class="sec-title">Internal Training Academy</div>
+  <div class="g2">
+    <div class="card-sm">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">6 Academy Phases</div>
+      <ul class="ilist">
+        <li><strong>Phase 1</strong> — Orientation: culture, tools, team, NDAs</li>
+        <li><strong>Phase 2</strong> — Domain training: stack, style, standards</li>
+        <li><strong>Phase 3</strong> — Shadowing: observe real work silently</li>
+        <li><strong>Phase 4</strong> — Internal projects: Navigi site, tools, content</li>
+        <li><strong>Phase 5</strong> — Supervised client tasks with sign-off</li>
+        <li><strong>Phase 6</strong> — Solo work with light oversight</li>
+      </ul>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Role Career Paths</div>
+      <ul class="ilist">
+        <li>Junior Dev → Mid → Senior → Lead Developer</li>
+        <li>Junior Editor → Editor → Senior → Creative Lead</li>
+        <li>Ads Trainee → Junior → Senior Media Buyer</li>
+        <li>Account Exec → Manager → Senior → Director</li>
+      </ul>
+      <div class="hl green" style="margin-top:12px;margin-bottom:0">📚 All training materials stored in Notion — video tutorials, SOPs, quizzes, and case studies.</div>
+    </div>
+  </div>
+
+  <!-- SCALING ROADMAP -->
+  <div class="sec-title">Scaling Roadmap</div>
+  <div class="phase">
+    <div class="phase-num p-blue" style="background:rgba(91,94,248,.15)">1</div>
+    <div><h4>Foundation — Months 1–6</h4><p>Open office · Build SOPs & systems · First 6–9 team members · 5–10 active clients · Launch content strategy on all accounts</p><div class="phase-meta">Target: 500K – 1.5M DZD/month</div></div>
+  </div>
+  <div class="phase">
+    <div class="phase-num p-cyan" style="background:rgba(34,211,238,.15);color:var(--cyan)">2</div>
+    <div><h4>Growth — Months 6–18</h4><p>Scale paid ads · Team grows to 15–25 people · 20–40 active clients · 10k+ social following · Launch first course product · Begin SaaS ideation</p><div class="phase-meta">Target: 1.5M – 5M DZD/month</div></div>
+  </div>
+  <div class="phase">
+    <div class="phase-num p-green" style="background:rgba(16,185,129,.15);color:var(--green)">3</div>
+    <div><h4>Systematization — Months 18–36</h4><p>Founders exit daily delivery · Launch Navigi Academy · SaaS MVP launched · 50k+ combined social audience · MENA market presence</p><div class="phase-meta">Target: 5M – 15M DZD/month</div></div>
+  </div>
+  <div class="phase">
+    <div class="phase-num p-amber" style="background:rgba(245,158,11,.15);color:var(--amber)">4</div>
+    <div><h4>Category Leader — Year 3–5</h4><p>Top agency in Algeria · SaaS product at market · AI-integrated systems · Media company + Academy generating major revenue · MENA expansion</p><div class="phase-meta">Target: 15M+ DZD/month + product revenue</div></div>
+  </div>
+
+  <!-- REVENUE STREAMS -->
+  <div class="sec-title">Revenue Streams</div>
+  <div class="g3">
+    <div class="card-sm"><div style="font-size:18px;margin-bottom:8px">📦</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Project-Based</div><div style="font-size:11px;color:var(--muted);line-height:1.5">One-time builds: e-commerce, SaaS, apps, creative packs. Fixed price, 50% deposit upfront.</div></div>
+    <div class="card-sm"><div style="font-size:18px;margin-bottom:8px">🔄</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Monthly Retainers</div><div style="font-size:11px;color:var(--muted);line-height:1.5">Ads management, e-commerce optimization, creative retainers. Min 3-month contracts, billed in advance.</div></div>
+    <div class="card-sm"><div style="font-size:18px;margin-bottom:8px">🎓</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Formations & Courses</div><div style="font-size:11px;color:var(--muted);line-height:1.5">Group courses, 1:1 mentorship, live cohorts, evergreen online programs.</div></div>
+    <div class="card-sm"><div style="font-size:18px;margin-bottom:8px">🤝</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Partnerships</div><div style="font-size:11px;color:var(--muted);line-height:1.5">Creator commissions (Les idées de Selma model), referral network, co-created products.</div></div>
+    <div class="card-sm"><div style="font-size:18px;margin-bottom:8px">🧠</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Consulting</div><div style="font-size:11px;color:var(--muted);line-height:1.5">Hourly sessions, strategy days, ads audits, digital strategy packages.</div></div>
+    <div class="card-sm"><div style="font-size:18px;margin-bottom:8px">🚀</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Future: SaaS & AI</div><div style="font-size:11px;color:var(--muted);line-height:1.5">B2B SaaS for Algerian market, white-label products, subscription-based recurring revenue.</div></div>
+  </div>
+
+  <!-- WEEKLY RHYTHM -->
+  <div class="sec-title">Weekly Operating Rhythm</div>
+  <div class="card">
+    <table class="tbl">
+      <thead><tr><th>Day</th><th>Focus</th><th>Key Activity</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sunday</strong></td><td><span class="pill p-purple">Strategic</span></td><td>Founders weekly review — pipeline, finance, strategy</td></tr>
+        <tr><td><strong>Monday</strong></td><td><span class="pill p-blue">Planning</span></td><td>Department team meetings · Weekly task assignments · Standup</td></tr>
+        <tr><td><strong>Tue – Wed</strong></td><td><span class="pill p-green">Deep Work</span></td><td>Client delivery, development, production, client calls</td></tr>
+        <tr><td><strong>Thursday</strong></td><td><span class="pill p-cyan">Creation</span></td><td>Deep work + batch content creation for all founder accounts</td></tr>
+        <tr><td><strong>Friday</strong></td><td><span class="pill p-amber">Review</span></td><td>Project reviews · Weekly client reports · Team wrap-up</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════ CONTENT STRATEGY ═══════════════════════ -->
+<div class="section" id="s-content">
+  <div class="page-header">
+    <div class="page-tag p-cyan">Internal Document</div>
+    <h1>Content & Lead Strategy</h1>
+    <p>Full content system, platform priorities, lead funnels, paid ads strategy, and KPIs for Navigi and all founders.</p>
+  </div>
+
+  <div class="hl cyan" style="margin-bottom:24px">🎯 <strong>Core Philosophy:</strong> Build trust first, sell second. Every piece of content maps to one of 4 layers — Awareness → Trust → Conversion → Retention.</div>
+
+  <!-- 4 BRANDS -->
+  <div class="sec-title">Brand Architecture</div>
+  <div class="g2">
+    <div class="f-card f1">
+      <div class="f-title">Brand 1</div>
+      <div class="f-name">Navigi Agency</div>
+      <div class="f-role">Instagram · TikTok · Facebook · LinkedIn</div>
+      <ul class="ilist">
+        <li>Client results & transformations</li>
+        <li>Team culture & office life</li>
+        <li>Case studies & testimonials</li>
+        <li>Authority & expertise content</li>
+      </ul>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted);font-style:italic">"Algeria's digital agency for businesses that want real results."</div>
+    </div>
+    <div class="f-card f2">
+      <div class="f-title">Brand 2 — Co-Founder 1</div>
+      <div class="f-name">Coding, AI, Security & Automation</div>
+      <div class="f-role">TikTok first · Instagram · LinkedIn</div>
+      <ul class="ilist">
+        <li>Coding tutorials & dev content</li>
+        <li>Automation & AI tools breakdowns</li>
+        <li>Cybersecurity tips & hacks</li>
+        <li>Ads & business systems</li>
+        <li>Algerian tech entrepreneur life</li>
+      </ul>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted);font-style:italic">"The Algerian dev teaching you to build, automate, and stay secure."</div>
+    </div>
+    <div class="f-card f3">
+      <div class="f-title">Brand 3 — Co-Founder 2</div>
+      <div class="f-name">Dev, SaaS & Tech Builder</div>
+      <div class="f-role">TikTok · Instagram · LinkedIn</div>
+      <ul class="ilist">
+        <li>Build-in-public series</li>
+        <li>SaaS and product insights</li>
+        <li>Automation & systems content</li>
+        <li>Algerian developer life</li>
+      </ul>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted);font-style:italic">"Building SaaS in public — from Algeria."</div>
+    </div>
+    <div class="f-card" style="border-top:3px solid transparent;background-image:linear-gradient(var(--surface),var(--surface)),linear-gradient(90deg,#ec4899,#f97316);background-origin:border-box;background-clip:padding-box,border-box;border-top:none;position:relative;">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ec4899,#f97316);border-radius:16px 16px 0 0;"></div>
+      <div class="f-title">Brand 4 — Co-Founder 3</div>
+      <div class="f-name">Creative Director & Editing</div>
+      <div class="f-role">Instagram first · TikTok</div>
+      <ul class="ilist">
+        <li>Editing before/after transformations</li>
+        <li>Motion design showcase</li>
+        <li>Ad creative breakdowns</li>
+        <li>Tutorials & creative process</li>
+      </ul>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted);font-style:italic">"The creative director turning raw footage into results."</div>
+    </div>
+  </div>
+
+  <!-- CONTENT PILLARS -->
+  <div class="sec-title">Content Pillars by Account</div>
+  <div class="g2">
+    <div class="card-sm">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Co-Founder 1</div>
+      <ul class="ilist">
+        <li><span class="pill p-blue" style="margin-right:6px">30%</span> Coding & dev tutorials</li>
+        <li><span class="pill p-cyan" style="margin-right:6px">25%</span> AI & automation tools</li>
+        <li><span class="pill p-rose" style="margin-right:6px">20%</span> Cybersecurity & hacking tips</li>
+        <li><span class="pill p-green" style="margin-right:6px">15%</span> Ads & business systems</li>
+        <li><span class="pill p-muted" style="margin-right:6px">10%</span> Personal journey & life</li>
+      </ul>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Co-Founder 2</div>
+      <ul class="ilist">
+        <li><span class="pill p-cyan" style="margin-right:6px">30%</span> Coding & build-in-public</li>
+        <li><span class="pill p-blue" style="margin-right:6px">25%</span> SaaS & product building</li>
+        <li><span class="pill p-green" style="margin-right:6px">20%</span> Automation & systems</li>
+        <li><span class="pill p-amber" style="margin-right:6px">15%</span> Algerian developer life</li>
+        <li><span class="pill p-muted" style="margin-right:6px">10%</span> UI/UX tips</li>
+      </ul>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Co-Founder 3</div>
+      <ul class="ilist">
+        <li><span class="pill p-rose" style="margin-right:6px">35%</span> Editing before/after transformations</li>
+        <li><span class="pill p-purple" style="margin-right:6px">20%</span> Motion design showcase</li>
+        <li><span class="pill p-amber" style="margin-right:6px">20%</span> Ad creative breakdowns</li>
+        <li><span class="pill p-cyan" style="margin-right:6px">15%</span> Creative process & life</li>
+        <li><span class="pill p-muted" style="margin-right:6px">10%</span> Tutorials & quick tips</li>
+      </ul>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Navigi Agency</div>
+      <ul class="ilist">
+        <li><span class="pill p-green" style="margin-right:6px">40%</span> Client results & transformations</li>
+        <li><span class="pill p-blue" style="margin-right:6px">20%</span> Team culture & office life</li>
+        <li><span class="pill p-amber" style="margin-right:6px">20%</span> Authority & expertise</li>
+        <li><span class="pill p-cyan" style="margin-right:6px">10%</span> Client spotlights</li>
+        <li><span class="pill p-muted" style="margin-right:6px">10%</span> Social proof</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PLATFORMS -->
+  <div class="sec-title">Platform Strategy</div>
+  <div class="g2">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="font-size:22px">🎵</div>
+        <div><div style="font-size:14px;font-weight:700">TikTok</div><div style="font-size:11px;color:var(--green);font-weight:700">CRITICAL — Start here</div></div>
+        <span class="pill p-green" style="margin-left:auto">5–7×/week</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px">Fastest organic reach in Algeria. Best audience-building engine in Phase 1. New accounts can reach thousands with one strong video.</div>
+      <div class="hl green" style="margin-bottom:0">🔥 Spark Ads: boost organic posts with >8% engagement rate</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="font-size:22px">📸</div>
+        <div><div style="font-size:14px;font-weight:700">Instagram</div><div style="font-size:11px;color:var(--primary);font-weight:700">HIGH — Where leads convert</div></div>
+        <span class="pill p-blue" style="margin-left:auto">4–6×/week</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px">Clients research you here before contacting you. Portfolio + highlights = live brochure. DMs convert at high rate in Algeria.</div>
+      <div class="hl blue" style="margin-bottom:0">💬 Set up DM keyword auto-replies: "متجر" "إعلانات" "كورس" → instant qualified response</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="font-size:22px">👥</div>
+        <div><div style="font-size:14px;font-weight:700">Facebook</div><div style="font-size:11px;color:var(--amber);font-weight:700">MEDIUM-HIGH — Best for ads</div></div>
+        <span class="pill p-amber" style="margin-left:auto">3–5×/week</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5">Largest Algerian business owner base. Best for lead generation ads and community groups. Active daily in relevant entrepreneur groups.</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="font-size:22px">💼</div>
+        <div><div style="font-size:14px;font-weight:700">LinkedIn</div><div style="font-size:11px;color:var(--muted);font-weight:700">MEDIUM — B2B & international</div></div>
+        <span class="pill p-muted" style="margin-left:auto">2–3×/week</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5">Growing in Algeria. Right for corporate and international leads. Build now before it gets saturated. Co-Founder 2 focus platform.</div>
+    </div>
+  </div>
+
+  <!-- HECT FRAMEWORK -->
+  <div class="sec-title">Short-Form Video System — HECT Framework</div>
+  <div class="card">
+    <div class="hect-grid">
+      <div class="hect-item"><div class="hect-letter" style="color:var(--rose)">H</div><div class="hect-word">HOOK</div><div class="hect-time">0–3 sec · Stop the scroll</div></div>
+      <div class="hect-item"><div class="hect-letter" style="color:var(--amber)">E</div><div class="hect-word">EXPLAIN</div><div class="hect-time">3–25 sec · Deliver the value</div></div>
+      <div class="hect-item"><div class="hect-letter" style="color:var(--green)">C</div><div class="hect-word">CTA</div><div class="hect-time">25–35 sec · Next action</div></div>
+      <div class="hect-item"><div class="hect-letter" style="color:var(--cyan)">T</div><div class="hect-word">TAIL</div><div class="hect-time">35–60 sec · Bonus value</div></div>
+    </div>
+    <div class="hl amber">⚡ <strong>Rule:</strong> If the hook doesn't stop a stranger in 2 seconds, rewrite it before filming. The hook IS the video — the rest is just delivery.</div>
+    <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;margin-top:4px">Proven Arabic Hooks</div>
+    <div class="hook-ex">لماذا إعلاناتك على الفيسبوك لا تجلب نتائج؟</div>
+    <div class="hook-ex">كيف أوصلنا هذا المتجر من 0 إلى 5 مليون دج في 3 أشهر</div>
+    <div class="hook-ex">3 أخطاء تقتل إعلاناتك على تيك توك — وكيف تتجنبها</div>
+    <div class="hook-ex">هذا الخطأ يكلفك آلاف الدولارات كل شهر دون أن تعرف</div>
+  </div>
+
+  <!-- LEAD FUNNELS -->
+  <div class="sec-title">Lead Generation Funnels</div>
+  <div class="g2">
+    <div class="card-sm">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+        <span style="font-size:18px">📅</span>
+        <div><div style="font-size:13px;font-weight:700">Free Consultation Funnel</div><div style="font-size:11px;color:var(--muted)">Primary client acquisition</div></div>
+      </div>
+      <div class="f-steps">
+        <div class="f-step"><div class="f-step-num p-blue">1</div><div class="f-step-text">Content/Ad addresses a real pain point</div></div>
+        <div class="f-step"><div class="f-step-num p-cyan">2</div><div class="f-step-text">CTA → Book free 30-min consultation</div></div>
+        <div class="f-step"><div class="f-step-num p-green">3</div><div class="f-step-text">Booking form + instant WhatsApp confirmation</div></div>
+        <div class="f-step"><div class="f-step-num p-amber">4</div><div class="f-step-text">30-min structured discovery call</div></div>
+        <div class="f-step"><div class="f-step-num p-purple">5</div><div class="f-step-text">Proposal within 24h → Close the deal</div></div>
+      </div>
+    </div>
+    <div class="card-sm">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+        <span style="font-size:18px">🎁</span>
+        <div><div style="font-size:13px;font-weight:700">Lead Magnet Funnel</div><div style="font-size:11px;color:var(--muted)">WhatsApp / email list builder</div></div>
+      </div>
+      <div class="f-steps">
+        <div class="f-step"><div class="f-step-num p-blue">1</div><div class="f-step-text">Content promotes free guide or checklist</div><div class="f-step-meta ar">مثال: دليل إطلاق متجرك الإلكتروني</div></div>
+        <div class="f-step"><div class="f-step-num p-cyan">2</div><div class="f-step-text">Landing page → Phone / email opt-in</div></div>
+        <div class="f-step"><div class="f-step-num p-green">3</div><div class="f-step-text">Instant delivery + 5-message nurture</div></div>
+        <div class="f-step"><div class="f-step-num p-amber">4</div><div class="f-step-text">Service offer with case study</div></div>
+        <div class="f-step"><div class="f-step-num p-purple">5</div><div class="f-step-text">Consultation CTA → Convert to client</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAID ADS -->
+  <div class="sec-title">Paid Ads Budget Split</div>
+  <div class="card">
+    <div class="g3">
+      <div style="padding:14px;border-radius:12px;background:var(--surface2);text-align:center">
+        <div style="font-size:22px;margin-bottom:6px">🎯</div>
+        <div style="font-size:22px;font-weight:900;color:var(--primary)">60%</div>
+        <div style="font-size:12px;font-weight:700;margin:4px 0 3px">Lead Generation</div>
+        <div style="font-size:11px;color:var(--muted)">Lead forms, consultation bookings, course signups</div>
+      </div>
+      <div style="padding:14px;border-radius:12px;background:var(--surface2);text-align:center">
+        <div style="font-size:22px;margin-bottom:6px">🔁</div>
+        <div style="font-size:22px;font-weight:900;color:var(--amber)">25%</div>
+        <div style="font-size:12px;font-weight:700;margin:4px 0 3px">Retargeting</div>
+        <div style="font-size:11px;color:var(--muted)">Website visitors, video viewers 50%+, drop-offs</div>
+      </div>
+      <div style="padding:14px;border-radius:12px;background:var(--surface2);text-align:center">
+        <div style="font-size:22px;margin-bottom:6px">📢</div>
+        <div style="font-size:22px;font-weight:900;color:var(--cyan)">15%</div>
+        <div style="font-size:12px;font-weight:700;margin:4px 0 3px">Brand Awareness</div>
+        <div style="font-size:11px;color:var(--muted)">Boost best organic posts, stay top-of-mind</div>
+      </div>
+    </div>
+    <div class="hl amber" style="margin-top:16px;margin-bottom:0">⚠️ <strong>Golden Rule:</strong> Test content organically first. When a post hits >5% engagement, convert it to a Spark Ad or boost. Paid ads amplify proven winners — they never rescue weak content.</div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="sec-title">Key Performance Indicators</div>
+  <div class="card">
+    <table class="tbl">
+      <thead><tr><th>Metric</th><th>Phase 1 Target</th><th>Phase 2 Target</th><th>Tracked</th></tr></thead>
+      <tbody>
+        <tr><td>Follower growth / account / month</td><td><span class="pill p-blue">+500–2K</span></td><td><span class="pill p-green">+2K–10K</span></td><td>Weekly</td></tr>
+        <tr><td>Average engagement rate</td><td><span class="pill p-blue">&gt;5%</span></td><td><span class="pill p-green">&gt;4%</span></td><td>Weekly</td></tr>
+        <tr><td>Video completion rate</td><td><span class="pill p-blue">&gt;40%</span></td><td><span class="pill p-green">&gt;35%</span></td><td>Weekly</td></tr>
+        <tr><td>Inbound leads / month</td><td><span class="pill p-blue">10–50</span></td><td><span class="pill p-green">50–200</span></td><td>Monthly</td></tr>
+        <tr><td>Consultation bookings / month</td><td><span class="pill p-blue">5–20</span></td><td><span class="pill p-green">20–80</span></td><td>Monthly</td></tr>
+        <tr><td>Cost per lead (paid)</td><td colspan="2"><span class="pill p-amber">&lt;2,000 DZD</span></td><td>Weekly</td></tr>
+        <tr><td>Proposal → Close rate</td><td colspan="2"><span class="pill p-green">&gt;30%</span></td><td>Monthly</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FINANCIAL PLAN ═══════════════════════ -->
+<div class="section" id="s-financial">
+  <div class="page-header">
+    <div class="page-tag p-green">Internal Document</div>
+    <h1>Financial Plan</h1>
+    <p>Revenue waterfall, monthly co-founder split based on contribution, agency funds, and investment rules.</p>
+  </div>
+
+  <!-- OWNERSHIP -->
+  <div class="sec-title">Equity Ownership</div>
+  <div class="g3">
+    <div class="f-card f1" style="text-align:center;padding:26px 22px">
+      <div style="font-size:46px;font-weight:900;background:linear-gradient(135deg,#5b5ef8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px;line-height:1">33.3%</div>
+      <div style="font-size:13px;font-weight:700;margin:6px 0 3px">Co-Founder 1</div>
+      <div style="font-size:11px;color:var(--muted)">Co-Lead — Dev, Automation & Ads</div>
+    </div>
+    <div class="f-card f2" style="text-align:center;padding:26px 22px">
+      <div style="font-size:46px;font-weight:900;background:linear-gradient(135deg,#22d3ee,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px;line-height:1">33.3%</div>
+      <div style="font-size:13px;font-weight:700;margin:6px 0 3px">Co-Founder 2</div>
+      <div style="font-size:11px;color:var(--muted)">CTO — SaaS & Development</div>
+    </div>
+    <div class="f-card f3" style="text-align:center;padding:26px 22px">
+      <div style="font-size:46px;font-weight:900;background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px;line-height:1">33.3%</div>
+      <div style="font-size:13px;font-weight:700;margin:6px 0 3px">Co-Founder 3</div>
+      <div style="font-size:11px;color:var(--muted)">CCO — Creative & Media</div>
+    </div>
+  </div>
+  <div class="hl blue">⚖️ <strong>Equity vs. Monthly Pay:</strong> Ownership is equal and permanent — it determines your share if the company is sold or raises investment. Monthly distributions are <strong>variable</strong> based on contribution. Equal long-term stake, flexible short-term pay.</div>
+
+  <!-- WATERFALL -->
+  <div class="sec-title">Revenue Waterfall</div>
+  <div class="card">
+    <div style="padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:4px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(16,185,129,.15);display:flex;align-items:center;justify-content:center;font-size:15px">💰</div>
+      <div><div style="font-size:14px;font-weight:700">Gross Revenue</div><div style="font-size:11px;color:var(--muted)">All income collected this month</div></div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">① Operating Expenses</div>
+      <div style="font-size:11px;color:var(--muted)">Rent · Salaries · Tools · Ads</div>
+      <div class="wf-pct" style="color:var(--rose);background:rgba(244,63,94,.1)">Variable</div>
+    </div>
+    <div class="wf-row result">
+      <div class="wf-label" style="font-weight:800">= Gross Profit</div>
+      <div style="font-size:11px;color:var(--muted)">Split between the 4 buckets below</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">② Reserve Fund</div>
+      <div style="font-size:11px;color:var(--muted)">Emergency safety net</div>
+      <div class="wf-pct" style="color:var(--rose);background:rgba(244,63,94,.1)">−10%</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">③ Growth Fund</div>
+      <div style="font-size:11px;color:var(--muted)">Hiring · equipment · marketing</div>
+      <div class="wf-pct" style="color:var(--amber);background:rgba(245,158,11,.1)">−10%</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">④ Innovation Fund</div>
+      <div style="font-size:11px;color:var(--muted)">SaaS · Academy · new projects</div>
+      <div class="wf-pct" style="color:var(--cyan);background:rgba(34,211,238,.1)">−5%</div>
+    </div>
+    <div class="wf-row result" style="background:rgba(16,185,129,.06);border-left-color:var(--green)">
+      <div class="wf-label" style="font-weight:900;color:var(--green)">⑤ Founder Pool</div>
+      <div style="font-size:11px;color:var(--muted)">Split by monthly contribution score</div>
+      <div class="wf-pct" style="color:var(--green);background:rgba(16,185,129,.15)">75%</div>
+    </div>
+    <div class="dist-bar" style="margin-top:20px">
+      <div class="dist-seg" style="width:10%;background:var(--rose)"></div>
+      <div class="dist-seg" style="width:10%;background:var(--amber)"></div>
+      <div class="dist-seg" style="width:5%;background:var(--cyan)"></div>
+      <div class="dist-seg" style="width:75%;background:linear-gradient(90deg,var(--primary),var(--green))"></div>
+    </div>
+    <div class="dist-legend">
+      <div class="dist-leg-item"><div class="dist-dot" style="background:var(--rose)"></div>Reserve 10%</div>
+      <div class="dist-leg-item"><div class="dist-dot" style="background:var(--amber)"></div>Growth 10%</div>
+      <div class="dist-leg-item"><div class="dist-dot" style="background:var(--cyan)"></div>Innovation 5%</div>
+      <div class="dist-leg-item"><div class="dist-dot" style="background:var(--green)"></div>Founder Pool 75%</div>
+    </div>
+  </div>
+
+  <!-- 4 BUCKETS -->
+  <div class="sec-title">The 4 Financial Buckets</div>
+  <div class="g4">
+    <div class="bucket">
+      <div class="bucket-icon">🛡️</div>
+      <div class="bucket-pct" style="color:var(--rose)">10%</div>
+      <div class="bucket-name">Reserve Fund</div>
+      <div class="bucket-desc">Emergency only. Unanimous agreement to access. Target: 3 months of operating expenses.</div>
+    </div>
+    <div class="bucket">
+      <div class="bucket-icon">📈</div>
+      <div class="bucket-pct" style="color:var(--amber)">10%</div>
+      <div class="bucket-name">Growth Fund</div>
+      <div class="bucket-desc">Hiring, equipment, office, Navigi marketing. Requires 2 of 3 founders to spend above 20K DZD.</div>
+    </div>
+    <div class="bucket">
+      <div class="bucket-icon">🚀</div>
+      <div class="bucket-pct" style="color:var(--cyan)">5%</div>
+      <div class="bucket-name">Innovation Fund</div>
+      <div class="bucket-desc">SaaS, Navigi Academy, new products. Accumulates until approved. Unanimous decision required.</div>
+    </div>
+    <div class="bucket" style="border-color:rgba(16,185,129,.25);background:rgba(16,185,129,.04)">
+      <div class="bucket-icon">👥</div>
+      <div class="bucket-pct" style="color:var(--green)">75%</div>
+      <div class="bucket-name">Founder Pool</div>
+      <div class="bucket-desc">Distributed monthly by contribution score. Floor: 20% per founder. Ceiling: 50% per founder.</div>
+    </div>
+  </div>
+
+  <!-- CONTRIBUTION SCORING -->
+  <div class="sec-title">Monthly Contribution Scoring System</div>
+  <div class="card">
+    <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px">Each founder earns points monthly in 4 categories. Your % of total combined points = your share of the founder pool. Self-reported and cross-verified by the 28th of each month.</div>
+    <div class="score-cat">
+      <div class="sc-icon" style="background:rgba(16,185,129,.15)">💸</div>
+      <div style="flex:1"><div class="sc-name">Revenue Generated</div><div class="sc-desc">Clients closed · Retainers signed · Upsells · Renewals · Partner deals</div></div>
+      <div class="sc-weight">30%</div>
+    </div>
+    <div class="score-cat">
+      <div class="sc-icon" style="background:rgba(91,94,248,.15)">✅</div>
+      <div style="flex:1"><div class="sc-name">Deliverables Completed</div><div class="sc-desc">Projects delivered · Retainers managed · SOPs built · Training sessions done</div></div>
+      <div class="sc-weight">30%</div>
+    </div>
+    <div class="score-cat">
+      <div class="sc-icon" style="background:rgba(245,158,11,.15)">👥</div>
+      <div style="flex:1"><div class="sc-name">Team Management</div><div class="sc-desc">New hires onboarded · Performance reviews · Freelancers managed · Conflicts resolved</div></div>
+      <div class="sc-weight">20%</div>
+    </div>
+    <div class="score-cat">
+      <div class="sc-icon" style="background:rgba(168,85,247,.15)">🌐</div>
+      <div style="flex:1"><div class="sc-name">Strategic Work</div><div class="sc-desc">Content published · Partnerships secured · Agency campaigns · Strategic initiatives</div></div>
+      <div class="sc-weight">20%</div>
+    </div>
+    <div class="hl amber" style="margin-top:14px;margin-bottom:0">🔒 <strong>Floor & Ceiling:</strong> No founder gets less than <strong>20%</strong> or more than <strong>50%</strong> of the pool in any single month — regardless of score.</div>
+  </div>
+
+  <!-- COMPENSATION BY PHASE -->
+  <div class="sec-title">Founder Pay by Phase</div>
+  <div class="card">
+    <table class="tbl">
+      <thead><tr><th>Phase</th><th>Monthly Gross Profit</th><th>Founder Pool</th><th>Avg per Founder</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill p-rose">Phase 1</span> Survival</td>
+          <td style="color:var(--muted)">&lt;500K DZD</td><td>70%</td>
+          <td style="color:var(--muted)">~35K–80K DZD</td>
+          <td style="font-size:11px">Min survival draw: 40K DZD/founder</td>
+        </tr>
+        <tr>
+          <td><span class="pill p-amber">Phase 2</span> Growth</td>
+          <td style="color:var(--muted)">500K – 3M DZD</td><td>75%</td>
+          <td>~125K–750K DZD</td>
+          <td style="font-size:11px">Full contribution scoring active</td>
+        </tr>
+        <tr>
+          <td><span class="pill p-green">Phase 3</span> Scale</td>
+          <td style="color:var(--muted)">&gt;3M DZD</td><td>75%</td>
+          <td style="color:var(--green)">750K+ DZD</td>
+          <td style="font-size:11px">Base salary + performance bonus</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WORKED EXAMPLE -->
+  <div class="sec-title">Worked Example — Normal Month (Phase 2)</div>
+  <div class="g2">
+    <div class="card-sm">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">Monthly Calculation</div>
+      <div class="calc">
+        <div><span class="cl">Gross Revenue:        </span><span class="cv">1,500,000 DZD</span></div>
+        <div><span class="cl">Operating Costs:    − </span><span class="cv">500,000 DZD</span></div>
+        <div class="cdiv"></div>
+        <div><span class="cl">Gross Profit:         </span><span class="cr">1,000,000 DZD</span></div>
+        <div style="height:6px"></div>
+        <div><span class="cl">Reserve (10%):      − </span><span class="cv">100,000 DZD</span></div>
+        <div><span class="cl">Growth (10%):       − </span><span class="cv">100,000 DZD</span></div>
+        <div><span class="cl">Innovation (5%):    − </span><span class="cv">50,000 DZD</span></div>
+        <div class="cdiv"></div>
+        <div><span class="cl">Founder Pool (75%):   </span><span class="cr">750,000 DZD</span></div>
+      </div>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">Distribution by Contribution Score</div>
+      <div class="prog-wrap">
+        <div class="prog-row"><span class="prog-name">Co-Founder 1</span><span class="prog-val" style="color:var(--primary)">285,000 DZD <span style="color:var(--muted);font-size:10px">38%</span></span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:38%;background:linear-gradient(90deg,var(--primary),#818cf8)"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-row"><span class="prog-name">Co-Founder 2</span><span class="prog-val" style="color:var(--cyan)">232,500 DZD <span style="color:var(--muted);font-size:10px">31%</span></span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:31%;background:linear-gradient(90deg,var(--cyan),#0ea5e9)"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-row"><span class="prog-name">Co-Founder 3</span><span class="prog-val" style="color:var(--purple)">232,500 DZD <span style="color:var(--muted);font-size:10px">31%</span></span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:31%;background:linear-gradient(90deg,var(--purple),#ec4899)"></div></div>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:11px;color:var(--muted)">Agency keeps this month:</span>
+        <span style="font-size:13px;font-weight:800;color:var(--green)">250,000 DZD</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DECISION AUTHORITY -->
+  <div class="sec-title">Financial Decision Authority</div>
+  <div class="card">
+    <table class="tbl">
+      <thead><tr><th>Decision</th><th>Required Approval</th></tr></thead>
+      <tbody>
+        <tr><td>Any expense under 20,000 DZD</td><td><span class="pill p-green">Any 1 founder</span></td></tr>
+        <tr><td>Expense 20,000 – 100,000 DZD</td><td><span class="pill p-amber">2 of 3 founders</span></td></tr>
+        <tr><td>Expense above 100,000 DZD</td><td><span class="pill p-rose">All 3 founders</span></td></tr>
+        <tr><td>New hire salary commitment</td><td><span class="pill p-rose">All 3 founders</span></td></tr>
+        <tr><td>New project investment</td><td><span class="pill p-rose">All 3 founders</span></td></tr>
+        <tr><td>Reserve Fund withdrawal</td><td><span class="pill p-rose">All 3 + documented emergency</span></td></tr>
+        <tr><td>External investment or loan</td><td><span class="pill p-rose">All 3 founders</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NEW PROJECTS -->
+  <div class="sec-title">Investing in New Projects (SaaS, Academy, etc.)</div>
+  <div class="g3">
+    <div class="card-sm">
+      <div style="font-size:20px;margin-bottom:8px">🏦</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Option A: Agency-Funded</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px">100% from Innovation Fund. No personal capital needed. All revenue flows to Navigi. Founders benefit via normal distributions.</div>
+      <span class="pill p-green">Best for: Academy, internal tools</span>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:20px;margin-bottom:8px">🤝</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Option B: Co-Investment</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px">Fund covers part, founders invest personally. Each gets a proportional share of returns. Navigi keeps 20% of all project revenue.</div>
+      <span class="pill p-amber">Best for: SaaS products, new ventures</span>
+    </div>
+    <div class="card-sm">
+      <div style="font-size:20px;margin-bottom:8px">👤</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Option C: Personal Project</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px">Founders invest personally, independent of Navigi. Agency can provide services at standard rates. No Navigi brand unless agreed.</div>
+      <span class="pill p-muted">Best for: Speculative personal bets</span>
+    </div>
+  </div>
+  <div class="hl green">💡 <strong>Recovery Rule:</strong> Returns from any funded project flow back into the Innovation Fund first until the full investment is recovered. Only then does it become normal agency revenue distributed through the waterfall.</div>
+</div>
+
+<script>
+function show(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('s-' + name).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
